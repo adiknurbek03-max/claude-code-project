@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+__dirname+'/p.html');await p.evaluate(()=>document.fonts.ready);await p.pdf({path:__dirname+'/../primer-shkaf-s-otverstiyami.pdf',preferCSSPageSize:true,printBackground:true});await b.close()})()
